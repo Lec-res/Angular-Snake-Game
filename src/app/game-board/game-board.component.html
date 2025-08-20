@@ -1,0 +1,34 @@
+<div class="game-container">
+  <h1>Angular 贪吃蛇游戏</h1>
+  <div class="score">分数: {{ score }}</div>
+
+  <!-- 速度控制 -->
+  <div class="speed-controls">
+    <button (click)="setGameSpeed('slow')" [class.active]="gameSpeed === 250">慢速</button>
+    <button (click)="setGameSpeed('normal')" [class.active]="gameSpeed === 150">正常</button>
+    <button (click)="setGameSpeed('fast')" [class.active]="gameSpeed === 80">快速</button>
+  </div>
+
+  <div class="game-board"
+       [style.grid-template-columns]="'repeat(' + BOARD_SIZE + ', 1fr)'">
+    <div class="cell"
+         *ngFor="let cellIndex of totalCells; let i = index"
+         [ngClass]="getCellClass(i)">
+    </div>
+  </div>
+
+  <!-- 游戏开始提示 -->
+  <div class="game-instructions" *ngIf="!gameStarted">
+    <p>按空格键开始游戏</p>
+    <p>使用方向键控制蛇的移动</p>
+  </div>
+
+  <!-- 游戏结束遮罩 -->
+  <div class="game-over-overlay" *ngIf="gameOver">
+    <div class="game-over-modal">
+      <h2>游戏结束</h2>
+      <p>你的分数: {{ score }}</p>
+      <button (click)="startGame()">重新开始</button>
+    </div>
+  </div>
+</div>
